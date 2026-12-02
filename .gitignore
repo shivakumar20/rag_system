@@ -1,0 +1,18 @@
+# Environment variables / API keys
+.env
+.env.*
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Cheat sheets / personal notes
+git_github_cicd_cheat_sheet.txt
+uv-commands
