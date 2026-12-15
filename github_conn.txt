@@ -1,0 +1,89 @@
+In Git, each **commit** is a saved version on your computer, and nothing reaches GitHub until you **push**. So you can commit as often as you like and push only when the code works.
+
+The safest way is to build on a separate branch, so `main` always holds working code.
+
+## 1. Start a change
+Create a branch (pick any name that describes the work):
+
+```powershell
+git switch -c my-feature
+```
+
+## 2. Save versions locally as you work
+Repeat these each time you reach a point worth keeping:
+
+```powershell
+git status
+```
+
+```powershell
+git add .
+```
+
+```powershell
+git commit -m "Describe what you changed"
+```
+
+## 3. When it works, move it to main and push
+
+```powershell
+git switch main
+```
+
+```powershell
+git merge my-feature
+```
+
+```powershell
+git push origin main
+```
+
+## 4. Give good versions a number (optional)
+A **tag** names a version so it's easy to find later. It also shows up on GitHub.
+
+```powershell
+git tag -a v1.0 -m "First working version"
+```
+
+```powershell
+git push origin v1.0
+```
+
+Use `v1.1`, `v1.2` and so on for later ones.
+
+## Look at or go back to older versions
+
+List your versions:
+
+```powershell
+git log --oneline
+```
+
+See what you've changed since the last `git add` or commit:
+
+```powershell
+git diff
+```
+
+Look at an old version without changing anything (commit your work first, and use any ID from the log):
+
+```powershell
+git switch --detach 77d77bb
+```
+
+Return to the latest version:
+
+```powershell
+git switch main
+```
+
+Undo the most recent commit safely, by adding a new commit that reverses it:
+
+```powershell
+git revert --no-edit HEAD
+```
+
+## Good to know
+- **Commits that aren't pushed exist only on your computer.** To back up unfinished work without touching `main`, push the branch with `git push -u origin my-feature`.
+- **Be careful with `git reset --hard` and `git restore`.** Both can permanently erase uncommitted work.
+- **Check `git status` before `git add .`**, because it stages every new file that isn't in `.gitignore`. If your Chroma code saves a database folder inside the project, add that folder to `.gitignore` first.
