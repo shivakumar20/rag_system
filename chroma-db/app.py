@@ -7,11 +7,11 @@ import shutil
 import sys
 from pathlib import Path
 
-runtime = Path(sys.prefix) / "msvcp140.dll"
-if not runtime.exists():
-    numpy_libs = Path(sys.prefix) / "Lib" / "site-packages" / "numpy.libs"
-    shutil.copy(next(numpy_libs.glob("msvcp140-*.dll")), runtime)
-ctypes.WinDLL(str(runtime))
+# runtime = Path(sys.prefix) / "msvcp140.dll"
+# if not runtime.exists():
+#     numpy_libs = Path(sys.prefix) / "Lib" / "site-packages" / "numpy.libs"
+#     shutil.copy(next(numpy_libs.glob("msvcp140-*.dll")), runtime)
+# ctypes.WinDLL(str(runtime))
 # --- end of fix ---
 
 import chromadb
