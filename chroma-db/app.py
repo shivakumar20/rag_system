@@ -1,3 +1,19 @@
+# --- Windows fix: must stay above "import chromadb" ---
+# This PC has a 2015 Microsoft C++ runtime, which makes Chroma crash.
+# numpy ships a newer copy, so load that one first.
+# Delete this block after installing the latest Visual C++ Redistributable.
+import ctypes
+import shutil
+import sys
+from pathlib import Path
+
+runtime = Path(sys.prefix) / "msvcp140.dll"
+if not runtime.exists():
+    numpy_libs = Path(sys.prefix) / "Lib" / "site-packages" / "numpy.libs"
+    shutil.copy(next(numpy_libs.glob("msvcp140-*.dll")), runtime)
+ctypes.WinDLL(str(runtime))
+# --- end of fix ---
+
 import chromadb
 from dotenv import load_dotenv
 from langchain_openai import OpenAIEmbeddings
